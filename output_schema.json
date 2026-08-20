@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["report", "exclusions"],
+  "properties": {
+    "report": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["amc", "scheme_count", "median_1d_change_pct"],
+        "properties": {
+          "amc": {"type": "string"},
+          "scheme_count": {"type": "integer", "minimum": 1},
+          "median_1d_change_pct": {"type": "number"}
+        }
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scheme_code", "reason"],
+        "properties": {
+          "scheme_code": {"type": "integer"},
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  }
+}
